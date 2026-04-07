@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>راهنمای اتصال به اینترنت آزاد</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 14px; line-height: 1.8; color: #1a1a2e; background: #fff; direction: rtl; }
+  .page { max-width: 750px; margin: 0 auto; padding: 30px 40px; }
+  .page-break { page-break-after: always; }
+  .header { background: linear-gradient(135deg, #1a56db, #3b82f6); color: white; padding: 40px; border-radius: 16px; text-align: center; margin-bottom: 30px; }
+  .header h1 { font-size: 28px; font-weight: 900; margin-bottom: 10px; }
+  .header p { font-size: 14px; opacity: 0.9; }
+  .chain-box { background: #f0f4ff; border: 2px solid #3b82f6; border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 30px; direction: ltr; }
+  .chain-box .chain { font-size: 16px; font-weight: 700; color: #1a56db; }
+  .chain-box .desc { font-size: 13px; color: #555; margin-top: 5px; direction: rtl; }
+  h2 { font-size: 20px; font-weight: 700; color: #1a56db; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 2px solid #e5e7eb; }
+  h3 { font-size: 16px; font-weight: 700; color: #1e40af; margin: 20px 0 10px; }
+  .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin: 15px 0; }
+  .card-warning { background: #fef3c7; border: 2px solid #f59e0b; border-radius: 12px; padding: 20px; margin: 15px 0; }
+  .card-danger { background: #fee2e2; border: 2px solid #ef4444; border-radius: 12px; padding: 20px; margin: 15px 0; }
+  .card-success { background: #ecfdf5; border: 2px solid #10b981; border-radius: 12px; padding: 20px; margin: 15px 0; }
+  .config-block { background: #1e293b; color: #e2e8f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 11px; direction: ltr; text-align: left; word-break: break-all; line-height: 1.6; }
+  .config-label { font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 13px; font-weight: 700; color: #3b82f6; margin-bottom: 5px; direction: rtl; }
+  .step { display: flex; gap: 12px; margin: 8px 0; align-items: flex-start; }
+  .step-num { background: #3b82f6; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+  .step-text { flex: 1; padding-top: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 13px; }
+  th { background: #1e40af; color: white; padding: 10px 12px; text-align: right; font-weight: 700; }
+  td { padding: 8px 12px; border-bottom: 1px solid #e2e8f0; }
+  tr:nth-child(even) { background: #f8fafc; }
+  a { color: #2563eb; text-decoration: none; }
+  .emergency-box { background: linear-gradient(135deg, #7c3aed, #a855f7); color: white; border-radius: 12px; padding: 25px; margin: 20px 0; text-align: center; }
+  .emergency-box h3 { color: white; margin-bottom: 10px; }
+  .password-box { background: #fff7ed; border: 3px dashed #ea580c; border-radius: 12px; padding: 20px; margin: 15px 0; text-align: center; }
+  @media print { body { font-size: 12px; } .page { padding: 20px; } .header { padding: 25px; } .config-block { font-size: 9px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <h1>راهنمای اتصال به اینترنت آزاد</h1>
+  <p>نسخه پیشرفته — با ۴ سرور پشتیبان و مقاومت در برابر قطعی کامل</p>
+  <p style="margin-top:10px; font-size:12px;">زنجیره SlipNet + V2Ray + Psiphon — قدم به قدم</p>
+</div>
+
+<div class="chain-box">
+  <div class="chain">SlipNet (Port 1080) ➡ V2Ray (Port 10808) ➡ Psiphon ➡ Internet</div>
+  <div class="desc">ترافیک شما از سه لایه رد میشه تا فیلتر رو دور بزنه — حتی وقتی اینترنت کاملاً قطعه</div>
+</div>
+
+<div class="emergency-box">
+  <h3>⚡ مهم‌ترین کار: کیت اضطراری بسازید!</h3>
+  <p>الان که اینترنت دارید، یه پوشه بسازید شامل: سه APK + این PDF + رمز عبور</p>
+  <p>روی گوشی نگه دارید و به همه بفرستید. <strong>وقتی قطعی شروع بشه دیر شده!</strong></p>
+</div>
+
+<h2>⬇ بخش ۰ — دانلود برنامه‌ها از منابع معتبر</h2>
+
+<h3>① SlipNet (اسلیپنت)</h3>
+<div class="card">
+  <p>✅ رسمی — GitHub (منبع اصلی):</p>
+  <p dir="ltr"><a href="https://github.com/anonvector/SlipNet/releases">https://github.com/anonvector/SlipNet/releases</a></p>
+  <p>✅ رسمی — کانال تلگرام:</p>
+  <p dir="ltr"><a href="https://t.me/SlipNet_app">https://t.me/SlipNet_app</a></p>
+</div>
+<div class="card-warning">
+  <p>⚠ <strong>هشدار:</strong> اسلیپنت در هیچ اپ‌استوری رسمی منتشر نشده! فقط از GitHub یا تلگرام دانلود کنید. نسخه Lite (فقط ۱۰ مگابایت) برای صرفه‌جویی در حجم مناسبه.</p>
+</div>
+
+<h3>② V2Ray (ویتوری / v2rayNG)</h3>
+<div class="card">
+  <p>✅ رسمی — GitHub (توسعه‌دهنده: 2dust):</p>
+  <p dir="ltr"><a href="https://github.com/2dust/v2rayNG/releases">https://github.com/2dust/v2rayNG/releases</a></p>
+  <p>✅ تایید شده — APKMirror:</p>
+  <p dir="ltr"><a href="https://www.apkmirror.com/apk/nicedust/v2rayng/">https://www.apkmirror.com/apk/nicedust/v2rayng/</a></p>
+  <p>پشتیبان — Google Play:</p>
+  <p dir="ltr"><a href="https://play.google.com/store/apps/details?id=com.v2ray.ang">https://play.google.com/store/apps/details?id=com.v2ray.ang</a></p>
+  <p style="font-size:12px; color:#666;">فایل مناسب گوشی: اکثر گوشی‌های جدید arm64-v8a هستند. اگر مطمئن نیستید، نسخه universal رو دانلود کنید.</p>
+</div>
+
+<h3>③ Psiphon (سایفون)</h3>
+<div class="card">
+  <p>✅ رسمی — سایت رسمی:</p>
+  <p dir="ltr"><a href="https://psiphon.ca/en/download.html">https://psiphon.ca/en/download.html</a></p>
+  <p>✅ رسمی — GitHub:</p>
+  <p dir="ltr"><a href="https://github.com/Psiphon-Inc/psiphon-downloads">https://github.com/Psiphon-Inc/psiphon-downloads</a></p>
+  <p>پشتیبان — Google Play (Psiphon Pro):</p>
+  <p dir="ltr"><a href="https://play.google.com/store/apps/details?id=com.psiphon3.subscription">https://play.google.com/store/apps/details?id=com.psiphon3.subscription</a></p>
+</div>
+
+<div class="page-break"></div>
+
+<h2>🔑 بخش ۱ — کانفیگ‌های سرور (۴ سرور پشتیبان)</h2>
+
+<div class="card-success">
+  <p><strong>چرا ۴ کانفیگ؟</strong> سرورها در کشورها و شبکه‌های مختلف هستند. اگه یکی مسدود بشه، بقیه کار می‌کنند. به ترتیب امتحان کنید.</p>
+</div>
+
+<div class="config-label">🟢 کانفیگ ۱ — سرور A / NoizDNS (اول این رو امتحان کنید)</div>
+<div class="config-block">slipnet://MTZ8c2F5ZWRuc3xjbG91ZHB1bHNlLWFuYWx5dGljc3x0LmNsb3VkcHVsc2UtYW5hbHl0aWNzLm9yZ3wyLjE4OC4yMS4yMDo1MzowfDB8NTAwMHxiYnJ8MTA4MHwxMjcuMC4wLjF8MHxkNGYxZjMzODliNWMwN2IxZWNiOTljNTZiN2UyY2Y3NzIyYmM2NWZlNzMyNjIxMTkzNDlmYjY4OTdiMTY1NDc4fHVzZXIxfHx8fHx8MHwxMjcuMC4wLjF8MHx8dWRwfHBhc3N3b3JkfHx8MHw0NDN8fHx8MHx8MHwwfA==</div>
+
+<div class="config-label">🔵 کانفیگ ۲ — سرور A / DNSTT (اگه ۱ کار نکرد)</div>
+<div class="config-block">slipnet://MTZ8ZG5zdHR8Y2xvdWRwdWxzZS1hbmFseXRpY3N8dC5jbG91ZHB1bHNlLWFuYWx5dGljcy5vcmd8MTAuMjAyLjEwLjEwOjUzOjB8MHw1MDAwfGJicnwxMDgwfDEyNy4wLjAuMXwwfGQ0ZjFmMzM4OWI1YzA3YjFlY2I5OWM1NmI3ZTJjZjc3MjJiYzY1ZmU3MzI2MjExOTM0OWZiNjg5N2IxNjU0Nzh8dXNlcjF8fHx8fHwwfDEyNy4wLjAuMXwwfHx1ZHB8cGFzc3dvcmR8fHwwfDQ0M3x8fHwwfHwwfDB8</div>
+
+<div class="config-label">🟡 کانفیگ ۳ — سرور B / NoizDNS (اگه ۱ و ۲ کار نکردند)</div>
+<div class="config-block">slipnet://MTZ8c2F5ZWRuc3xzeW5jcG9pbnQtaW5mcmF8dC5zeW5jcG9pbnQtaW5mcmEub3JnfDIuMTg4LjIxLjIwOjUzOjB8MHw1MDAwfGJicnwxMDgwfDEyNy4wLjAuMXwwfDM5ZTMzYTFkNTQwODQ0NGFkNTQ0MWY1NjUzMzQxNGExYTIyYzcyMmY0ZWM4NmI5MjU5YWNkYWFkZjRmYzQ3MWZ8dXNlcjJ8fHx8fHwwfDEyNy4wLjAuMXwwfHx1ZHB8cGFzc3dvcmR8fHwwfDQ0M3x8fHwwfHwwfDB8</div>
+
+<div class="config-label">🔴 کانفیگ ۴ — سرور B / DNSTT (آخرین گزینه)</div>
+<div class="config-block">slipnet://MTZ8ZG5zdHR8c3luY3BvaW50LWluZnJhfHQuc3luY3BvaW50LWluZnJhLm9yZ3wxMC4yMDIuMTAuMTE6NTM6MHwwfDUwMDB8YmJyfDEwODB8MTI3LjAuMC4xfDB8MzllMzNhMWQ1NDA4NDQ0YWQ1NDQxZjU2NTMzNDE0YTFhMjJjNzIyZjRlYzg2YjkyNTlhY2RhYWRmNGZjNDcxZnx1c2VyMnx8fHx8fDB8MTI3LjAuMC4xfDB8fHVkcHxwYXNzd29yZHx8fDB8NDQzfHx8fDB8fDB8MHw=</div>
+
+<div class="password-box">
+  <p style="font-size:18px; font-weight:700;">🔐 رمز عبور</p>
+  <p style="font-size:14px; margin-top:8px;">رمز عبور رو از کسی که این فایل رو بهتون داده بپرسید.</p>
+  <p style="font-size:13px; color:#666; margin-top:5px;">بعد از وارد کردن هر کانفیگ، در SlipNet قسمت Password رو پیدا کنید و رمز رو وارد کنید.</p>
+</div>
+
+<div class="page-break"></div>
+
+<h2>⚙ بخش ۲ — قبل از شروع</h2>
+<div class="card">
+  <p>مطمئن بشید این سه برنامه نصب شدن:</p>
+  <div class="step"><div class="step-num">۱</div><div class="step-text"><strong>SlipNet</strong> — از GitHub یا تلگرام رسمی</div></div>
+  <div class="step"><div class="step-num">۲</div><div class="step-text"><strong>V2Ray</strong> — نسخه v2rayNG از GitHub یا گوگل‌پلی</div></div>
+  <div class="step"><div class="step-num">۳</div><div class="step-text"><strong>Psiphon</strong> — از سایت psiphon.ca یا گوگل‌پلی</div></div>
+</div>
+
+<h2>▼ مرحله ۱ — تنظیم SlipNet</h2>
+<div class="card">
+  <div class="step"><div class="step-num">۱</div><div class="step-text">برنامه SlipNet رو باز کنید.</div></div>
+  <div class="step"><div class="step-num">۲</div><div class="step-text">از منوی Profile گزینه Import رو بزنید.</div></div>
+  <div class="step"><div class="step-num">۳</div><div class="step-text"><strong>کانفیگ ۱</strong> رو از بخش ۱ کپی کنید و Paste کنید.</div></div>
+  <div class="step"><div class="step-num">۴</div><div class="step-text"><strong>رمز عبور</strong> رو در قسمت Password وارد کنید.</div></div>
+  <div class="step"><div class="step-num">۵</div><div class="step-text">گزینه Proxy-Only Mode رو روشن کنید.</div></div>
+  <div class="step"><div class="step-num">۶</div><div class="step-text">بخش Listen Address رو بزارید رو: <code dir="ltr">0.0.0.0</code></div></div>
+  <div class="step"><div class="step-num">۷</div><div class="step-text">بخش Listen Port رو بزارید رو: <code dir="ltr">1080</code></div></div>
+  <div class="step"><div class="step-num">۸</div><div class="step-text">روی آیکون مداد ✎ کلیک کنید و DNS Query Size رو بزارید رو: <code dir="ltr">60</code></div></div>
+  <div class="step"><div class="step-num">۹</div><div class="step-text">ذخیره کنید و به سرور وصل بشید. صبر کنید تا وضعیت «متصل» بشه.</div></div>
+</div>
+<div class="card-warning">
+  <p>⚠ اگه بعد از ۲ دقیقه وصل نشد، <strong>کانفیگ ۲</strong> رو امتحان کنید. بعد <strong>کانفیگ ۳</strong> و بعد <strong>کانفیگ ۴</strong>.</p>
+</div>
+
+<h2>▼ مرحله ۲ — تنظیم V2Ray</h2>
+<div class="card">
+  <div class="step"><div class="step-num">۱</div><div class="step-text">برنامه V2Ray (v2rayNG) رو باز کنید.</div></div>
+  <div class="step"><div class="step-num">۲</div><div class="step-text">برید به Settings و Mode رو بزارید رو <code dir="ltr">Proxy only</code></div></div>
+  <div class="step"><div class="step-num">۳</div><div class="step-text">برید به Config و دکمه + رو بزنید.</div></div>
+  <div class="step"><div class="step-num">۴</div><div class="step-text">گزینه Add SOCKS رو انتخاب کنید.</div></div>
+  <div class="step"><div class="step-num">۵</div><div class="step-text">تنظیمات:<br>• Address: <code dir="ltr">127.0.0.1</code><br>• Port: <code dir="ltr">1080</code></div></div>
+  <div class="step"><div class="step-num">۶</div><div class="step-text">برگردید به Settings و Local proxy port رو بزارید رو: <code dir="ltr">10808</code></div></div>
+  <div class="step"><div class="step-num">۷</div><div class="step-text">ذخیره و وصل بشید.</div></div>
+</div>
+
+<h2>▼ مرحله ۳ — تنظیم Psiphon (بسیار مهم)</h2>
+<div class="card">
+  <div class="step"><div class="step-num">۱</div><div class="step-text">برنامه Psiphon رو باز کنید.</div></div>
+  <div class="step"><div class="step-num">۲</div><div class="step-text">برید به Options > VPN Settings.</div></div>
+  <div class="step"><div class="step-num">۳</div><div class="step-text">گزینه Exclude Apps رو بزنید و حتماً <strong>SlipNet</strong> و <strong>v2rayNG</strong> رو تیک بزنید.</div></div>
+  <div class="step"><div class="step-num">۴</div><div class="step-text">برگردید به Options > Proxy Settings.</div></div>
+  <div class="step"><div class="step-num">۵</div><div class="step-text">گزینه Connect through an HTTP Proxy رو روشن کنید.</div></div>
+  <div class="step"><div class="step-num">۶</div><div class="step-text">تنظیمات:<br>• Host Address: <code dir="ltr">127.0.0.1</code><br>• Port: <code dir="ltr">10808</code></div></div>
+  <div class="step"><div class="step-num">۷</div><div class="step-text">وصل بشید. ممکنه چند بار قطع و وصل بشه — طبیعیه! صبر کنید.</div></div>
+</div>
+
+<div class="card-danger">
+  <p><strong>⛔ حلقه بی‌نهایت:</strong> اگه SlipNet و V2Ray رو از Psiphon مستثنی (Exclude) نکنید، ترافیک در حلقه گیر میکنه و اینترنت وصل نمیشه!</p>
+</div>
+
+<div class="page-break"></div>
+
+<h2>⚠ نکات خیلی مهم</h2>
+
+<div class="card-success">
+  <p><strong>ترتیب اتصال مهمه!</strong></p>
+  <p style="text-align:center;font-size:18px;font-weight:700;direction:ltr;margin:10px 0;">① SlipNet ➡ ② V2Ray ➡ ③ Psiphon</p>
+  <p><strong>ترتیب قطع شدن (برعکس):</strong></p>
+  <p style="text-align:center;font-size:18px;font-weight:700;direction:ltr;margin:10px 0;">① Psiphon ➡ ② V2Ray ➡ ③ SlipNet</p>
+</div>
+
+<div class="card">
+  <p><strong>بهینه‌سازی باتری رو خاموش کنید!</strong></p>
+  <p>برای هر سه برنامه: تنظیمات گوشی ➡ باتری ➡ بهینه‌سازی باتری ➡ هر سه برنامه رو Unrestricted کنید. در غیر این صورت اندروید برنامه‌ها رو می‌بنده.</p>
+</div>
+
+<div class="card">
+  <p><strong>Private DNS رو خاموش کنید!</strong></p>
+  <p>تنظیمات گوشی ➡ Network ➡ Private DNS ➡ Off — تا درخواست‌های DNS از تونل خارج نشن.</p>
+</div>
+
+<h2>💡 نکات و حل مشکل</h2>
+
+<div class="card">
+  <p><strong>اگه وصل نمیشه:</strong> همه رو قطع کنید، ۱۰ ثانیه صبر کنید، و دوباره به ترتیب وصل بشید. اگر زنجیره خیلی کند است، تا ۲ دقیقه به سایفون فرصت بدهید.</p>
+</div>
+<div class="card">
+  <p><strong>اگه سرعت کمه:</strong> مقدار DNS Query Size رو در SlipNet بین ۴۰ تا ۸۰ تغییر بدید و امتحان کنید.</p>
+</div>
+<div class="card">
+  <p><strong>اگه Psiphon بعد از ۳ دقیقه وصل نشد:</strong> در تنظیمات Psiphon، سرور رو روی کشورهای مختلف (مثل آلمان یا هلند) تست کنید.</p>
+</div>
+<div class="card">
+  <p><strong>اگه کانفیگ ۱ کار نکرد:</strong> به ترتیب کانفیگ ۲، ۳ و ۴ رو امتحان کنید. هر کدوم از مسیر و شبکه متفاوتی استفاده می‌کنه.</p>
+</div>
+
+<h2>📡 وقتی اینترنت قطعه — چطوری فایل‌ها رو بفرستیم؟</h2>
+
+<div class="card">
+  <p><strong>① بلوتوث / Quick Share (بدون اینترنت)</strong></p>
+  <p>در اندروید: Settings ➡ Google ➡ Quick Share. یه نفر که فایل‌ها رو داره با بلوتوث به بقیه میفرسته. هر نفر به ۵ نفر دیگه و زنجیره ادامه پیدا میکنه.</p>
+</div>
+<div class="card">
+  <p><strong>② کارت حافظه و فلش USB-OTG</strong></p>
+  <p>سه فایل APK + این PDF رو روی SD Card یا فلش کپی کنید و دست به دست بچرخونید.</p>
+</div>
+<div class="card">
+  <p><strong>③ اشتراک‌گذاری با QR Code (بدون اینترنت)</strong></p>
+  <p>اگر دوستتان به اینترنت آزاد وصل است، ازش بخواهید در SlipNet یا v2rayNG روی سروری که کار میکنه کلیک کرده و گزینه Share / QR رو بزنه. با دوربین گوشی اسکن کنید.</p>
+</div>
+
+<div class="card-danger">
+  <p><strong>⛔ از پیام‌رسان‌های داخلی (روبیکا، ایتا، بله) استفاده نکنید!</strong> این برنامه‌ها تحت کنترل و نظارت هستند. فقط از بلوتوث، فلش، یا QR Code استفاده کنید.</p>
+</div>
+
+<h2>📋 خلاصه سریع تنظیمات</h2>
+
+<table>
+  <tr><th>برنامه</th><th>تنظیم کلیدی</th><th>مقدار</th></tr>
+  <tr><td>SlipNet</td><td>Listen Address</td><td dir="ltr">0.0.0.0</td></tr>
+  <tr><td>SlipNet</td><td>Listen Port</td><td dir="ltr">1080</td></tr>
+  <tr><td>SlipNet</td><td>DNS Query Size</td><td dir="ltr">60</td></tr>
+  <tr><td>SlipNet</td><td>Password</td><td>از فرستنده بپرسید</td></tr>
+  <tr><td>V2Ray</td><td>SOCKS Address</td><td dir="ltr">127.0.0.1</td></tr>
+  <tr><td>V2Ray</td><td>SOCKS Port</td><td dir="ltr">1080</td></tr>
+  <tr><td>V2Ray</td><td>Local proxy port</td><td dir="ltr">10808</td></tr>
+  <tr><td>Psiphon</td><td>Host Address</td><td dir="ltr">127.0.0.1</td></tr>
+  <tr><td>Psiphon</td><td>Port</td><td dir="ltr">10808</td></tr>
+  <tr><td>Psiphon</td><td>Exclude Apps</td><td>SlipNet + v2rayNG</td></tr>
+</table>
+
+<div class="emergency-box">
+  <h3>به همه بفرستید!</h3>
+  <p>این فایل + سه APK + رمز عبور = کیت نجات اینترنت</p>
+  <p>هر نفر به ۵ نفر بفرسته. زنجیره آزادی رو ادامه بدید.</p>
+</div>
+
+</div>
+</body>
+</html>
